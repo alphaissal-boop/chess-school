@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تعلّم الشطرنج</title>
+<meta name="claude:search" content="موقع تفاعلي لتعلّم الشطرنج باللغة العربية: شرح حركة كل قطعة على رقعة تفاعلية، والقواعد الخاصة مثل التبييت والأخذ في المرور والترقية والكش مات، وألغاز كش مات في نقلة ونقلتين، وعرض للافتتاحات المشهورة نقلة بنقلة، وتدريب على إحداثيات الرقعة، ومباراة ضد الحاسوب بالأبيض أو الأسود وبثلاثة مستويات. تصميم بألوان خشب الجوز ورقعة كلاسيكية. Interactive Arabic chess tutorial, puzzles and trainer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Reem+Kufi:wght@600;700&family=Noto+Sans+Symbols+2&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7efe3,#16100b);--ink:light-dark(#24170e,#f2e7d9);--mute:light-dark(#6d5947,#bfab95);--card:light-dark(#fffaf2,#221911);--line:light-dark(#e2d1ba,#3b2c1f);--wal:light-dark(#2c1d13,#0e0905);--wal2:light-dark(#3a2719,#1d140d);--on:#f6ebdb;--onm:#cdb79d;--acc:#2f6fea;--bad:#d4353c;--lt:#eed8b4;--dk:#ab774f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 'IBM Plex Sans Arabic',Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Reem Kufi','IBM Plex Sans Arabic',sans-serif;line-height:1.15;margin:0 0 .4em;font-weight:700}
+h1{font-size:clamp(36px,6vw,54px)}h2{font-size:clamp(30px,4.4vw,44px)}h3{font-size:22px}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.dark{background:var(--wal);color:var(--on)}.dark .mute{color:var(--onm)}
+.mute{color:var(--mute)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);align-items:center}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}.two>.bw{order:-1}}
+.scroll{overflow-x:auto}
+nav{position:sticky;top:0;z-index:5;background:var(--wal);color:var(--on);border-bottom:1px solid #4a3323}
+nav .in{display:flex;align-items:center;gap:20px;padding:0 max(5vw,16px);height:60px}
+nav b{font:700 24px 'Reem Kufi',sans-serif;display:flex;align-items:center;gap:8px;flex:none}
+nav b span{font-family:'Noto Sans Symbols 2',serif;font-size:28px;color:#fff}
+nav .scroll{display:flex;gap:4px;margin-inline-start:auto;scrollbar-width:none}
+nav .scroll a{text-decoration:none;padding:8px 12px;border-radius:8px;color:var(--onm);white-space:nowrap}
+nav .scroll a:hover{color:#fff;background:#ffffff14}
+button,select{font:inherit}
+.btn{border:0;border-radius:10px;padding:10px 18px;min-height:44px;background:var(--acc);color:#fff;font-weight:600;cursor:pointer}
+.btn.g{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn:focus-visible,.tab:focus-visible,select:focus-visible,.board button:focus-visible{outline:3px solid #7fb0ff;outline-offset:2px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tab{border:0;cursor:pointer;min-height:44px;padding:6px 14px;border-radius:999px;background:var(--line);color:var(--ink);font-weight:600;display:flex;align-items:center;gap:6px}
+.dark .tab{background:#ffffff14;color:var(--on)}
+.tab[aria-pressed=true]{background:var(--acc);color:#fff}
+.tab .gl{font:24px/1 'Noto Sans Symbols 2',serif}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+select{min-height:44px;font-size:16px;border-radius:10px;padding:6px 10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.msg{min-height:1.7em;font-weight:600;margin:10px 0}
+.msg.ok{color:var(--acc)}.dark .msg.ok{color:#8db4ff}.msg.no{color:var(--bad)}.dark .msg.no{color:#ff8f93}
+.task{background:var(--card);border-inline-start:4px solid var(--acc);padding:12px 16px;border-radius:8px;margin:12px 0}
+.dark .task{background:var(--wal2)}
+
+/* board */
+.bw{width:100%;max-width:540px;margin-inline:auto;padding:12px}
+.board{direction:ltr;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));aspect-ratio:1;width:100%;container-type:inline-size;border-radius:4px;box-shadow:0 0 0 11px #5b3b23,0 0 0 13px #1e120a,0 22px 50px rgb(0 0 0/.45)}
+.board button{border:0;padding:0;margin:0;position:relative;display:grid;place-items:center;aspect-ratio:1;cursor:pointer;font:10.4cqi/1 'Noto Sans Symbols 2','Segoe UI Symbol','DejaVu Sans',serif;background:var(--lt);color:inherit}
+.board .d{background:var(--dk)}
+.board span{position:relative;z-index:1;pointer-events:none;transform:translateY(-2%)}
+.pw{color:#fdf8f0;text-shadow:0 0 1.5px #1b1009,0 0 1.5px #1b1009,0 0 1px #1b1009,0 .5cqi .8cqi rgb(0 0 0/.4)}
+.pb{color:#1d120b;text-shadow:0 .3cqi 0 rgb(255 255 255/.18),0 .5cqi .8cqi rgb(0 0 0/.35)}
+.board i{position:absolute;font:600 2.4cqi/1 'IBM Plex Sans Arabic',sans-serif;font-style:normal;pointer-events:none}
+.board .rk{top:.6cqi;left:.7cqi}.board .fl{bottom:.5cqi;right:.8cqi}
+.board .l i{color:var(--dk)}.board .d i{color:var(--lt)}
+.board .sel{background-image:linear-gradient(rgb(47 111 234/.5),rgb(47 111 234/.5))}
+.board .last{background-image:linear-gradient(rgb(255 210 60/.42),rgb(255 210 60/.42))}
+.board .hl{box-shadow:inset 0 0 0 .7cqi var(--acc)}
+.board .dot::after{content:'';position:absolute;width:30%;height:30%;border-radius:50%;background:rgb(25 55 130/.42)}
+.board .cap::after{content:'';position:absolute;inset:4%;border-radius:50%;box-shadow:inset 0 0 0 1cqi rgb(25 55 130/.5)}
+.board .chk{background-image:radial-gradient(rgb(230 30 40/.9),rgb(230 30 40/.35) 45%,transparent 72%)}
+.board .good{background-image:linear-gradient(rgb(47 111 234/.75),rgb(47 111 234/.75))}
+.board .bad{background-image:linear-gradient(rgb(212 53 60/.75),rgb(212 53 60/.75))}
+.board.nolab i{display:none}
+.board.cur{cursor:default}
+
+/* pieces section */
+.vals{display:grid;gap:8px;margin-top:18px;max-width:440px}
+.vals div{display:grid;grid-template-columns:5.5em minmax(0,1fr) 1.5em;gap:10px;align-items:center;font-size:15px}
+.vals s{display:block;height:12px;border-radius:6px;background:#ffffff26;text-decoration:none;overflow:hidden}
+.vals s b{display:block;height:100%;background:var(--on)}
+.vals div.on s b{background:#8db4ff}
+.vals div.on{font-weight:700}
+.count{font:700 44px/1 'Reem Kufi',sans-serif;color:#8db4ff}
+
+/* puzzles */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chips button{min-width:44px;min-height:44px;border-radius:10px;border:0;cursor:pointer;background:var(--line);color:var(--ink);font-weight:700}
+.dark .chips button{background:#ffffff14;color:var(--on)}
+.chips button.done{box-shadow:inset 0 0 0 2px #8db4ff}
+.chips button[aria-pressed=true]{background:var(--acc);color:#fff}
+.prog{height:10px;border-radius:5px;background:#ffffff1f;overflow:hidden;max-width:420px}
+.prog b{display:block;height:100%;background:#8db4ff;transition:width .4s}
+
+/* coords */
+.target{font:700 clamp(64px,12vw,120px)/1 'IBM Plex Sans Arabic',sans-serif;direction:ltr;color:var(--acc);margin:8px 0 4px}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin:10px 0 16px}
+.stats div{font-size:15px;color:var(--mute)}.stats strong{display:block;font:700 34px/1.1 'Reem Kufi',sans-serif;color:var(--ink)}
+label.ck{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+label.ck input{width:20px;height:20px}
+
+/* play */
+.moves{direction:ltr;text-align:left;background:var(--wal2);border-radius:10px;padding:12px 14px;height:180px;overflow-y:auto;font:15px/1.9 ui-monospace,Menlo,Consolas,monospace;margin:12px 0}
+.moves span{display:inline-block;margin-right:10px}.moves em{color:var(--onm);font-style:normal}
+.status{font:700 22px/1.3 'Reem Kufi',sans-serif;margin:6px 0 10px}
+
+/* openings */
+.olist{direction:ltr;display:flex;flex-wrap:wrap;gap:6px}
+.olist button{border:0;cursor:pointer;min-height:44px;padding:4px 12px;border-radius:8px;background:var(--card);border:1px solid var(--line);color:var(--ink);font:600 16px ui-monospace,Menlo,Consolas,monospace}
+.olist button em{font-style:normal;color:var(--mute);margin-right:4px}
+.olist button[aria-current=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.olist button[aria-current=true] em{color:#dbe6ff}
+#openings .btn{min-width:56px}
+/* tips */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:22px}
+.tip{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.tip h3{font-size:20px;display:flex;gap:10px;align-items:center}
+.tip h3 span{font:30px/1 'Noto Sans Symbols 2',serif;color:var(--acc)}
+.tip p{margin:0;color:var(--mute)}
+.nota{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-top:16px}
+.nota div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.nota code{font:700 20px ui-monospace,Menlo,monospace;color:var(--acc);display:block;direction:ltr;text-align:right}
+footer{text-align:center;font-size:15px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.prog b{transition:none}}
+</style>
+</head>
+<body>
+<nav><div class="in"><b><span>♞&#xFE0E;</span>مدرسة الشطرنج</b>
+<div class="scroll"><a href="#pieces">القطع</a><a href="#rules">القواعد</a><a href="#puzzles">الألغاز</a><a href="#coords">الإحداثيات</a><a href="#play">العب</a><a href="#openings">الافتتاحات</a><a href="#tips">نصائح</a></div></div></nav>
+
+<header class="band dark" id="pieces"><div class="in two">
+ <div>
+  <h1>تعلّم الشطرنج خطوة بخطوة</h1>
+  <p class="mute">اختر قطعة، ثم حرّكها على الرقعة لترى كل الخانات التي تستطيع الوصول إليها. النقاط الزرقاء خانات فارغة، والحلقات قطع للخصم يمكن أخذها.</p>
+  <div class="tabs" id="ptabs" role="group" aria-label="اختيار القطعة"></div>
+  <h3 id="pname"></h3>
+  <p id="pdesc"></p>
+  <div class="row"><div><div class="count" id="pcount"></div><div class="mute" style="font-size:15px">خانة متاحة من هذا الموضع</div></div>
+  <button class="btn g" id="preset" style="margin-inline-start:auto">إعادة القطعة للمركز</button></div>
+  <div class="vals" id="pvals" aria-label="قيمة القطع بالنقاط"></div>
+ </div>
+ <div class="bw"><div class="board" id="pboard"></div></div>
+</div></header>
+
+<section class="band" id="rules"><div class="in two">
+ <div class="bw"><div class="board" id="rboard"></div></div>
+ <div>
+  <h2>القواعد التي يجب أن تعرفها</h2>
+  <p class="mute">هذه القواعد تحسم المباريات. جرّب كل واحدة بنفسك على الرقعة.</p>
+  <div class="tabs" id="rtabs" role="group" aria-label="القواعد"></div>
+  <h3 id="rname"></h3>
+  <p id="rdesc"></p>
+  <div class="task" id="rtask"></div>
+  <div class="msg" id="rmsg" aria-live="polite"></div>
+  <button class="btn g" id="rreset">أعد المحاولة</button>
+ </div>
+</div></section>
+
+<section class="band dark" id="puzzles"><div class="in two">
+ <div>
+  <h2>ألغاز الكش مات</h2>
+  <p class="mute">الأبيض يلعب دائمًا. الألغاز من 1 إلى 8 كش مات في نقلة واحدة، ومن 9 إلى 13 في نقلتين: نقلتك الأولى يجب أن تترك الأسود بلا دفاع مهما ردّ، ثم تُنهي المباراة. حل الألغاز كل يوم هو أسرع طريق للتحسن.</p>
+  <div class="row"><div class="prog" style="flex:1"><b id="pzbar"></b></div><span id="pzcount"></span></div>
+  <div class="chips" id="pzchips" role="group" aria-label="الألغاز"></div>
+  <h3 id="pztitle"></h3>
+  <div class="msg" id="pzmsg" aria-live="polite"></div>
+  <div class="row"><button class="btn g" id="pzhint">تلميح</button><button class="btn g" id="pzreset">أعد اللغز</button><button class="btn" id="pznext">اللغز التالي</button></div>
+ </div>
+ <div class="bw"><div class="board" id="pzboard"></div></div>
+</div></section>
+
+<section class="band" id="coords"><div class="in two">
+ <div class="bw"><div class="board cur" id="cboard"></div></div>
+ <div>
+  <h2>احفظ أسماء الخانات</h2>
+  <p class="mute">كل خانة لها اسم: حرف العمود (من a إلى h) ثم رقم الصف (من 1 إلى 8). معرفة الأسماء تجعلك تقرأ الكتب وتتابع المباريات بسهولة. اضغط على الخانة المطلوبة بأسرع ما يمكن خلال 30 ثانية.</p>
+  <div class="target" id="ctarget">e4</div>
+  <div class="stats"><div><strong id="cscore">0</strong>النتيجة</div><div><strong id="ctime">30</strong>ثانية</div><div><strong id="cbest">0</strong>أفضل نتيجة</div></div>
+  <div class="row"><button class="btn" id="cstart">ابدأ التحدي</button><label class="ck"><input type="checkbox" id="chide"> إخفاء الأحرف والأرقام</label></div>
+ </div>
+</div></section>
+
+<section class="band dark" id="play"><div class="in two">
+ <div>
+  <h2>العب ضد الحاسوب</h2>
+  <p class="mute">اختر لونك ومستوى الحاسوب، ثم اضغط على قطعة وعلى الخانة المطلوبة. عند وصول الجندي إلى الصف الأخير يُرقّى إلى وزير تلقائيًا.</p>
+  <div class="status" id="gstatus" aria-live="polite"></div>
+  <div class="row">
+   <select id="gside" aria-label="لونك"><option value="w">ألعب بالأبيض</option><option value="b">ألعب بالأسود</option></select>
+   <select id="glvl" aria-label="المستوى"><option value="0">مبتدئ</option><option value="1" selected>متوسط</option><option value="2">متقدم</option></select>
+   <button class="btn" id="gnew">مباراة جديدة</button><button class="btn g" id="gundo">تراجع</button>
+  </div>
+  <div class="moves" id="gmoves" aria-label="سجل النقلات"></div>
+ </div>
+ <div class="bw"><div class="board" id="gboard"></div></div>
+</div></section>
+
+<section class="band" id="openings"><div class="in two">
+ <div class="bw"><div class="board" id="oboard"></div>
+  <div class="row" style="justify-content:center;margin-top:22px"><button class="btn g" id="ofirst" aria-label="إلى البداية">⏮</button><button class="btn g" id="oprev">السابقة</button><button class="btn" id="onext">التالية</button><button class="btn g" id="olast" aria-label="إلى النهاية">⏭</button></div></div>
+ <div>
+  <h2>الافتتاحات المشهورة</h2>
+  <p class="mute">الافتتاح هو أول عشر نقلات تقريبًا. لا تحفظ النقلات حفظًا أعمى: افهم الفكرة وراء كل افتتاح. تنقّل بين النقلات أو اضغط على أي نقلة في القائمة.</p>
+  <div class="tabs" id="otabs" role="group" aria-label="الافتتاحات"></div>
+  <h3 id="oname"></h3>
+  <p id="odesc"></p>
+  <div class="olist" id="olist"></div>
+ </div>
+</div></section>
+
+<section class="band" id="tips" style="border-top:1px solid var(--line)"><div class="in">
+ <h2>مبادئ ذهبية للمبتدئين</h2>
+ <p class="mute">ستة مبادئ تكفيك لتلعب افتتاحًا جيدًا وتتجنب أكثر الأخطاء شيوعًا.</p>
+ <div class="grid" id="tipgrid"></div>
+ <h2 style="margin-top:56px">كيف تقرأ النقلات</h2>
+ <p class="mute">تُكتب النقلة بحرف القطعة ثم الخانة التي وصلت إليها، مثل Nf3 أي الحصان إلى f3. حركات الجنود تُكتب بالخانة فقط، مثل e4.</p>
+ <div class="nota" id="nota"></div>
+</div></section>
+
+<footer class="band dark"><div class="in"><p style="margin:0 auto">مدرسة الشطرنج — تعلّم، حُلّ الألغاز، والعب. تقدّمك في الألغاز وأفضل نتائجك تُحفظ في متصفحك.</p></div></footer>
+
+<script>
+{
+const FILES='abcdefgh';
+const sqName=i=>FILES[i&7]+(8-(i>>3));
+const sqIdx=n=>(8-+n[1])*8+FILES.indexOf(n[0]);
+const isW=p=>!!p&&p===p.toUpperCase();
+const col=p=>p?(isW(p)?'w':'b'):'';
+const GL={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'};
+const NM={k:'ملك',q:'وزير',r:'رخ',b:'فيل',n:'حصان',p:'جندي'};
+const KN=[[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];
+const KG=[[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
+const DR={b:[[-1,-1],[-1,1],[1,-1],[1,1]],r:[[-1,0],[1,0],[0,-1],[0,1]]};DR.q=DR.b.concat(DR.r);
+const on=(r,f)=>r>=0&&r<8&&f>=0&&f<8;
+
+function parseFEN(fen){const[p,t,c,e]=fen.split(' ');const b=[];for(const ch of p.replace(/\//g,'')){if(/\d/.test(ch))for(let k=0;k<+ch;k++)b.push('');else b.push(ch)}return{b,t:t||'w',c:c&&c!=='-'?c:'',ep:e&&e!=='-'?sqIdx(e):-1}}
+
+function pieceMoves(b,i,ep){
+ const p=b[i],c=col(p),t=p.toLowerCase(),r=i>>3,f=i&7,out=[];
+ const add=(rr,ff,o)=>out.push(Object.assign({f:i,t:rr*8+ff},o));
+ if(t==='p'){const d=c==='w'?-1:1,st=c==='w'?6:1,last=c==='w'?0:7;
+  const push=(rr,ff,o)=>{if(rr===last)for(const q of'qrbn')add(rr,ff,Object.assign({p:q},o));else add(rr,ff,o)};
+  if(on(r+d,f)&&!b[(r+d)*8+f]){push(r+d,f);if(r===st&&!b[(r+2*d)*8+f])add(r+2*d,f,{dbl:1})}
+  for(const df of[-1,1]){const rr=r+d,ff=f+df;if(!on(rr,ff))continue;const j=rr*8+ff;if(b[j]&&col(b[j])!==c)push(rr,ff,{x:1});else if(j===ep&&!b[j])add(rr,ff,{e:1,x:1})}
+ }else if(t==='n'||t==='k'){for(const[dr,df]of t==='n'?KN:KG){const rr=r+dr,ff=f+df;if(!on(rr,ff))continue;const q=b[rr*8+ff];if(!q)add(rr,ff);else if(col(q)!==c)add(rr,ff,{x:1})}}
+ else for(const[dr,df]of DR[t]){let rr=r+dr,ff=f+df;while(on(rr,ff)){const q=b[rr*8+ff];if(!q)add(rr,ff);else{if(col(q)!==c)add(rr,ff,{x:1});break}rr+=dr;ff+=df}}
+ return out}
+
+function attacked(b,s,by){const r=s>>3,f=s&7,P=x=>by==='w'?x.toUpperCase():x;
+ for(const[dr,df]of KN)if(on(r+dr,f+df)&&b[(r+dr)*8+f+df]===P('n'))return true;
+ for(const[dr,df]of KG)if(on(r+dr,f+df)&&b[(r+dr)*8+f+df]===P('k'))return true;
+ const pd=by==='w'?1:-1;for(const df of[-1,1])if(on(r+pd,f+df)&&b[(r+pd)*8+f+df]===P('p'))return true;
+ for(const k of['b','r'])for(const[dr,df]of DR[k]){let rr=r+dr,ff=f+df;while(on(rr,ff)){const q=b[rr*8+ff];if(q){if(q===P(k)||q===P('q'))return true;break}rr+=dr;ff+=df}}
+ return false}
+
+function pseudo(s){const out=[];for(let i=0;i<64;i++)if(s.b[i]&&col(s.b[i])===s.t)out.push(...pieceMoves(s.b,i,s.ep));
+ const w=s.t==='w',k=w?60:4,o=w?'w':'b',b=s.b,R=w?'R':'r';
+ if(b[k]===(w?'K':'k')&&!attacked(b,k,w?'b':'w')){const op=w?'b':'w';
+  if(s.c.includes(w?'K':'k')&&b[k+3]===R&&!b[k+1]&&!b[k+2]&&!attacked(b,k+1,op)&&!attacked(b,k+2,op))out.push({f:k,t:k+2,k:[k+3,k+1]});
+  if(s.c.includes(w?'Q':'q')&&b[k-4]===R&&!b[k-1]&&!b[k-2]&&!b[k-3]&&!attacked(b,k-1,op)&&!attacked(b,k-2,op))out.push({f:k,t:k-2,k:[k-4,k-1]})}
+ return out}
+
+function make(s,m){const b=s.b.slice(),p=b[m.f];let c=s.c;b[m.t]=m.p?(s.t==='w'?m.p.toUpperCase():m.p):p;b[m.f]='';
+ if(m.e)b[m.t+(s.t==='w'?8:-8)]='';
+ if(m.k){b[m.k[1]]=b[m.k[0]];b[m.k[0]]=''}
+ if(p==='K')c=c.replace(/[KQ]/g,'');if(p==='k')c=c.replace(/[kq]/g,'');
+ for(const[sq,ch]of[[63,'K'],[56,'Q'],[7,'k'],[0,'q']])if(m.f===sq||m.t===sq)c=c.replace(ch,'');
+ return{b,t:s.t==='w'?'b':'w',c,ep:m.dbl?(m.f+m.t)/2:-1}}
+
+const kingSq=(s,side)=>s.b.indexOf(side==='w'?'K':'k');
+function inCheck(s){const k=kingSq(s,s.t);return k>=0&&attacked(s.b,k,s.t==='w'?'b':'w')}
+function legal(s){return pseudo(s).filter(m=>{const n=make(s,m),k=kingSq(n,s.t);return k<0||!attacked(n.b,k,n.t)})}
+const isMate=s=>inCheck(s)&&!legal(s).length;
+
+function san(s,m){if(m.k)return(m.t&7)===6?'O-O':'O-O-O';const p=s.b[m.f],t=p.toLowerCase();let r='';
+ if(t==='p'){if(m.x)r=FILES[m.f&7]+'x';r+=sqName(m.t);if(m.p)r+='='+m.p.toUpperCase()}
+ else{r=t.toUpperCase();const amb=legal(s).filter(x=>x.t===m.t&&x.f!==m.f&&s.b[x.f]===p);
+  if(amb.length){if(amb.every(x=>(x.f&7)!==(m.f&7)))r+=FILES[m.f&7];else if(amb.every(x=>(x.f>>3)!==(m.f>>3)))r+=8-(m.f>>3);else r+=sqName(m.f)}
+  if(m.x)r+='x';r+=sqName(m.t)}
+ const n=make(s,m);if(inCheck(n))r+=legal(n).length?'+':'#';return r}
+
+/* engine */
+const V={p:100,n:320,b:330,r:500,q:900,k:20000};
+function evalB(b){let sc=0;for(let i=0;i<64;i++){const p=b[i];if(!p)continue;const t=p.toLowerCase(),w=isW(p),r=i>>3,f=i&7;let v=V[t];
+ const cd=3.5-Math.max(Math.abs(r-3.5),Math.abs(f-3.5));
+ if(t==='n'||t==='b')v+=cd*9-((w?r===7:r===0)?18:0);else if(t==='p')v+=(w?6-r:r-1)*5+(f>1&&f<6?cd*5:0);else if(t==='q')v+=cd*2;else if(t==='k')v+=-cd*6+((w?r===7:r===0)&&(f<3||f>5)?20:0);
+ sc+=w?v:-v}return sc}
+const victim=(s,m)=>m.e?'p':s.b[m.t].toLowerCase();
+function order(s,ms){return ms.map(m=>[m,(m.x?V[victim(s,m)]*10-V[s.b[m.f].toLowerCase()]/100:0)+(m.p==='q'?8000:0)]).sort((a,b)=>b[1]-a[1]).map(a=>a[0])}
+function qs(s,a,bt,n){const st=(s.t==='w'?1:-1)*evalB(s.b);if(st>=bt)return st;if(st>a)a=st;if(!n)return a;
+ const ms=[];for(let i=0;i<64;i++)if(s.b[i]&&col(s.b[i])===s.t)for(const m of pieceMoves(s.b,i,s.ep))if(m.x&&(!m.p||m.p==='q'))ms.push(m);
+ for(const m of order(s,ms)){const v=-qs(make(s,m),-bt,-a,n-1);if(v>=bt)return v;if(v>a)a=v}return a}
+function search(s,d,a,bt){if(d<=0)return qs(s,a,bt,5);const ms=legal(s);if(!ms.length)return inCheck(s)?-1e6-d:0;
+ for(const m of order(s,ms)){const v=-search(make(s,m),d-1,-bt,-a);if(v>=bt)return v;if(v>a)a=v}return a}
+function best(s,lvl){const d=[1,2,4][lvl],ms=order(s,legal(s).sort(()=>Math.random()-.5));let bm=[],bv=-1e9;
+ for(const m of ms){let v=-search(make(s,m),d-1,-1e9,lvl===2?-bv:1e9);if(lvl===0)v+=Math.random()*140;if(v>bv){bv=v;bm=[m]}else if(v===bv&&lvl<2)bm.push(m)}
+ return bm[Math.random()*bm.length|0]}
+
+/* board widget */
+function mkBoard(el,o){const B={sel:-1};
+ o.moves=o.moves||(i=>legal(o.get()).filter(m=>m.f===i));
+ o.canSel=o.canSel||(i=>{const s=o.get();return col(s.b[i])===s.t});
+ B.draw=()=>{const s=o.get(),b=s.b,tg={};if(B.sel>=0)for(const m of o.moves(B.sel))tg[m.t]=m;
+  const ck=o.check?o.check():-1,lm=o.last?o.last():null,hl=o.hl?o.hl():[],fl=o.flash||{};
+  const fi=el.contains(document.activeElement)?document.activeElement.dataset.i:null;let h='';
+  const fp=o.flip&&o.flip();
+  for(let k=0;k<64;k++){const i=fp?63-k:k,r=i>>3,f=i&7,p=b[i];let c=(r+f)&1?'d':'l';
+   if(i===B.sel)c+=' sel';else if(lm&&(lm.f===i||lm.t===i))c+=' last';
+   if(tg[i])c+=b[i]||tg[i].e?' cap':' dot';if(i===ck)c+=' chk';if(hl.includes(i))c+=' hl';if(fl[i])c+=' '+fl[i];
+   const lab=(f===(fp?7:0)?`<i class=rk>${8-r}</i>`:'')+(r===(fp?0:7)?`<i class=fl>${FILES[f]}</i>`:'');
+   h+=`<button class="${c}" data-i="${i}" aria-label="${sqName(i)}${p?' '+(isW(p)?'أبيض ':'أسود ')+NM[p.toLowerCase()]:''}">${lab}${p?`<span class="${isW(p)?'pw':'pb'}">${GL[p.toLowerCase()]}&#xFE0E;</span>`:''}</button>`}
+  el.innerHTML=h;if(fi!=null)el.querySelector(`[data-i="${fi}"]`)?.focus()};
+ el.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const i=+t.dataset.i;
+  if(o.onSquare&&o.onSquare(i))return;
+  if(o.locked&&o.locked())return;
+  if(B.sel>=0){const ms=o.moves(B.sel).filter(m=>m.t===i);if(ms.length){const mv=ms.find(x=>!x.p||x.p==='q');B.sel=-1;o.onMove(mv);B.draw();return}}
+  B.sel=o.canSel(i)&&B.sel!==i?i:-1;B.draw()});
+ return B}
+const checkSq=s=>inCheck(s)?kingSq(s,s.t):-1;
+const $=id=>document.getElementById(id);
+let store={};try{store=JSON.parse(localStorage.getItem('chess-school')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('chess-school',JSON.stringify(store))}catch(e){}};
+
+const START='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+/* ---------- pieces explorer ---------- */
+const PIECES=[
+ {k:'k',n:'الملك',v:'لا يُقدَّر بثمن',vn:0,at:'d4',e:['e5','c3'],d:'أهم قطعة على الرقعة. يتحرك خانة واحدة في أي اتجاه. لا يجوز أن يقف في خانة يهاجمها الخصم، وإذا حوصر بلا مهرب انتهت المباراة.'},
+ {k:'q',n:'الوزير',v:'9 نقاط',vn:9,at:'d4',e:['d7','f6','b6'],d:'أقوى قطعة. يجمع حركة الرخ والفيل: أي عدد من الخانات في خط مستقيم أو مائل، ما دام الطريق خاليًا.'},
+ {k:'r',n:'الرخ (القلعة)',v:'5 نقاط',vn:5,at:'d4',e:['d7','b4'],d:'يتحرك أفقيًا أو عموديًا أي عدد من الخانات. الرخّان قويّان جدًا في نهاية المباراة وعلى الأعمدة المفتوحة.'},
+ {k:'b',n:'الفيل',v:'3 نقاط',vn:3,at:'d4',e:['f6','b2'],d:'يتحرك قطريًا أي عدد من الخانات، ويبقى دائمًا على لون خانته نفسه. لكل لاعب فيل للخانات الفاتحة وآخر للداكنة.'},
+ {k:'n',n:'الحصان',v:'3 نقاط',vn:3,at:'d4',e:['e6','c2'],d:'يتحرك على شكل حرف L: خانتان في اتجاه ثم خانة جانبية. هو القطعة الوحيدة التي تقفز فوق القطع الأخرى.'},
+ {k:'p',n:'الجندي',v:'نقطة واحدة',vn:1,at:'e2',e:['d3','f3'],d:'يتقدم خانة واحدة إلى الأمام، أو خانتين في حركته الأولى. يأخذ قطريًا إلى الأمام فقط، ولا يعود إلى الخلف أبدًا.'}];
+let PI=1,pb={b:Array(64).fill(''),t:'w',c:'',ep:-1},ppos=0;
+const pBoard=mkBoard($('pboard'),{get:()=>pb,moves:i=>pieceMoves(pb.b,i,-1),canSel:i=>i===ppos,
+ onMove:m=>{pb.b[m.t]=pb.b[m.f];pb.b[m.f]='';ppos=m.t;pBoard.sel=ppos;pInfo()}});
+function pLoad(i){PI=i;const P=PIECES[i];pb.b=Array(64).fill('');ppos=sqIdx(P.at);pb.b[ppos]=P.k.toUpperCase();for(const e of P.e)pb.b[sqIdx(e)]='p';pBoard.sel=ppos;
+ $('ptabs').innerHTML=PIECES.map((p,j)=>`<button class="tab" data-j="${j}" aria-pressed="${j===i}"><span class="gl">${GL[p.k]}&#xFE0E;</span>${p.n}</button>`).join('');
+ $('pname').textContent=P.n+' — '+P.v;$('pdesc').textContent=P.d;
+ $('pvals').innerHTML=PIECES.filter(p=>p.vn).map(p=>`<div class="${p.k===P.k?'on':''}"><span>${p.n.split(' ')[0]}</span><s><b style="width:${p.vn/9*100}%"></b></s><span>${p.vn}</span></div>`).join('');
+ pInfo()}
+function pInfo(){$('pcount').textContent=pieceMoves(pb.b,ppos,-1).length;pBoard.draw()}
+$('ptabs').addEventListener('click',e=>{const t=e.target.closest('[data-j]');if(t)pLoad(+t.dataset.j)});
+$('preset').onclick=()=>pLoad(PI);
+
+/* ---------- rules ---------- */
+const RULES=[
+ {n:'التبييت',f:'r3k2r/pppq1ppp/2npbn2/2b1p3/2B1P3/2NPBN2/PPPQ1PPP/R3K2R w KQkq - 0 1',hl:['e1','g1','c1'],
+  d:'نقلة خاصة تحرك فيها الملك والرخ معًا: يتحرك الملك خانتين نحو الرخ، ويقفز الرخ إلى الجهة الأخرى بجواره. شروطها: ألا يكون الملك أو الرخ قد تحرّك من قبل، وأن تكون الخانات بينهما فارغة، وألا يكون الملك في كش أو يمر بخانة مهددة.',
+  task:'اضغط على الملك في e1 ثم على g1 (تبييت قصير) أو c1 (تبييت طويل).',ok:m=>m.k,yes:'أحسنت! انتقل الملك إلى مكان آمن وأصبح الرخ نشيطًا.'},
+ {n:'الأخذ في المرور',f:'4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1',hl:['e5','d5','d6'],
+  d:'إذا تقدم جندي الخصم خانتين من موضعه الأول ووقف بجانب جنديك، يمكنك أخذه كأنه تقدم خانة واحدة فقط. هذا الحق متاح في النقلة التالية مباشرة فقط.',
+  task:'الأسود لعب للتو d7 إلى d5. خذ الجندي بجنديك من e5 إلى d6.',ok:m=>m.e,yes:'ممتاز! أخذت الجندي في المرور واختفى من d5.'},
+ {n:'الترقية',f:'4k3/1P6/8/8/8/8/8/4K3 w - - 0 1',hl:['b7','b8'],
+  d:'عندما يصل الجندي إلى الصف الأخير يتحول إلى أي قطعة تختارها (وزير أو رخ أو فيل أو حصان). غالبًا ما يختار اللاعبون الوزير لأنه الأقوى.',
+  task:'ادفع الجندي من b7 إلى b8 ليصبح وزيرًا.',ok:m=>m.p,yes:'رائع! أصبح لديك وزير جديد، وهو يعطي كش للملك الأسود أيضًا.'},
+ {n:'الكش',f:'4k3/8/8/8/8/2B5/8/R3K3 w - - 0 1',hl:['e8'],
+  d:'الكش يعني أن الملك مهدد بالأخذ. على اللاعب المهدَّد أن يرد فورًا: بتحريك الملك، أو بأخذ القطعة المهاجمة، أو بوضع قطعة بينهما.',
+  task:'ابحث عن النقلة التي تهدد الملك الأسود في e8.',ok:(m,n)=>inCheck(n),yes:'كش! الملك الأسود مهدد ويجب أن يتحرك.'},
+ {n:'كش مات',f:'6k1/5ppp/8/8/8/8/8/4R1K1 w - - 0 1',hl:['g8','f7','g7','h7'],
+  d:'كش مات يعني أن الملك في كش ولا توجد أي نقلة تنقذه. هذا هو هدف اللعبة: من يحقق الكش مات يفوز فورًا.',
+  task:'الملك الأسود محبوس خلف جنوده. أنهِ المباراة بنقلة واحدة.',ok:(m,n)=>isMate(n),yes:'كش مات! الرخ في e8 والملك بلا مهرب. هذا نمط «الصف الأخير».'},
+ {n:'التعادل بالخنق',f:'7k/5Q2/6K1/8/8/8/8/8 b - - 0 1',hl:['g8','g7','h7'],still:1,
+  d:'إذا جاء دور لاعب وليس لديه أي نقلة قانونية وملكه ليس في كش، تنتهي المباراة بالتعادل. انتبه: كثير من المبتدئين يضيّعون فوزًا مؤكدًا بهذه الطريقة.',
+  task:'دور الأسود الآن. ملكه في h8 ليس في كش، لكن كل الخانات المظللة مهددة، فلا نقلة له: تعادل.',ok:()=>0,yes:''}];
+let RI=0,rs,rdone=false,rlast=null;
+const rBoard=mkBoard($('rboard'),{get:()=>rs,check:()=>checkSq(rs),last:()=>rlast,hl:()=>RULES[RI].hl.map(sqIdx),locked:()=>rdone||RULES[RI].still,
+ onMove:m=>{const R=RULES[RI],prev=rs,n=make(rs,m);rs=n;rlast=m;
+  if(R.ok(m,n)){rdone=true;msg('rmsg',R.yes,1)}else{msg('rmsg','هذه نقلة قانونية، لكنها ليست المطلوبة. حاول مرة أخرى.',0);rdone=true;setTimeout(()=>{if(rs===n){rs=prev;rlast=null;rdone=false;rBoard.draw()}},1100)}}});
+function msg(id,t,ok){const e=$(id);e.textContent=t;e.className='msg '+(ok?'ok':'no')}
+function rLoad(i){RI=i;const R=RULES[i];rs=parseFEN(R.f);rdone=false;rlast=null;rBoard.sel=-1;
+ $('rtabs').innerHTML=RULES.map((r,j)=>`<button class="tab" data-j="${j}" aria-pressed="${j===i}">${r.n}</button>`).join('');
+ $('rname').textContent=R.n;$('rdesc').textContent=R.d;$('rtask').textContent=R.task;$('rmsg').textContent='';$('rreset').hidden=!!R.still;rBoard.draw()}
+$('rtabs').addEventListener('click',e=>{const t=e.target.closest('[data-j]');if(t)rLoad(+t.dataset.j)});
+$('rreset').onclick=()=>rLoad(RI);
+
+/* ---------- puzzles ---------- */
+const PZ=[
+ {f:'6k1/5ppp/8/8/8/8/8/R5K1 w - - 0 1',n:'الصف الأخير',h:'a1'},
+ {f:'7k/8/6K1/8/8/8/Q7/8 w - - 0 1',n:'الوزير والملك معًا',h:'a2'},
+ {f:'6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1',n:'الحصان الخانق',h:'g5'},
+ {f:'r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR w KQkq - 0 4',n:'النقطة الضعيفة f7',h:'f3'},
+ {f:'k7/7R/8/8/8/8/8/K5R1 w - - 0 1',n:'سلّم الرخّين',h:'g1'},
+ {f:'rnbqkbnr/ppppp2p/5p2/6p1/4P3/2N5/PPPP1PPP/R1BQKBNR w KQkq - 0 3',n:'الملك المكشوف',h:'d1'},
+ {f:'k7/2P5/1K6/8/8/8/8/8 w - - 0 1',n:'ترقية قاتلة',h:'c7'},
+ {f:'7k/6pp/8/8/8/8/1B6/6QK w - - 0 1',n:'الوزير والفيل',h:'g1'},
+ {f:'6k1/8/8/8/8/8/R7/1R4K1 w - - 0 1',n:'السلّم الكامل',t:2},
+ {f:'k7/8/2K5/8/8/8/8/7R w - - 0 1',n:'الملك يساعد',t:2},
+ {f:'7k/8/8/6K1/8/8/8/6Q1 w - - 0 1',n:'الوزير يحاصر',t:2},
+ {f:'r5k1/5ppp/8/8/8/8/4RPPP/4R1K1 w - - 0 1',n:'الرخّان المضاعفان',t:2},
+ {f:'5r1k/6pp/7N/8/2Q5/8/8/6K1 w - - 0 1',n:'خنق فيليدور: ضحِّ بالوزير',t:2}];
+store.solved=store.solved||[];
+let ZI=0,zs,zdone=false,zlast=null,zhint=false,zstep=0;
+const mate1=s=>legal(s).find(m=>isMate(make(s,m)));
+const forces=n=>{const r=legal(n);return r.length>0&&r.every(x=>mate1(make(n,x)))};
+const zSolve=()=>PZ[ZI].t===2&&!zstep?legal(zs).find(m=>{const n=make(zs,m);return isMate(n)||forces(n)}):mate1(zs);
+const zBoard=mkBoard($('pzboard'),{get:()=>zs,check:()=>checkSq(zs),last:()=>zlast,hl:()=>{const m=zhint&&zSolve();return m?[m.f]:[]},locked:()=>zdone,
+ onMove:m=>{const prev=zs,n=make(zs,m);zs=n;zlast=m;zhint=false;
+  if(PZ[ZI].t===2&&!zstep&&!isMate(n)&&forces(n)){zdone=true;msg('pzmsg',san(prev,m)+'! نقلة قوية. انتظر رد الأسود...',1);
+   setTimeout(()=>{if(zs!==n)return;const rs=legal(n),r=rs[Math.random()*rs.length|0];zs=make(n,r);zlast=r;zstep=1;zdone=false;msg('pzmsg','ردّ الأسود '+san(n,r)+'. الآن أنهِ المباراة!',1);zBoard.draw()},800);return}
+  if(isMate(n)){zdone=true;msg('pzmsg','كش مات! '+san(prev,m)+' — أحسنت.',1);if(!store.solved.includes(ZI)){store.solved.push(ZI);save()}zMeta()}
+  else{zdone=true;msg('pzmsg',san(prev,m)+(PZ[ZI].t===2&&!zstep?' تترك للأسود دفاعًا. ابحث عن نقلة لا يملك بعدها أي مخرج.':' ليست كش مات. فكّر في كل كش ممكن، ثم حاول مجددًا.'),0);setTimeout(()=>{if(zs===n){zs=prev;zlast=null;zdone=false;zBoard.draw()}},1300)}}});
+function zMeta(){const n=store.solved.length;$('pzbar').style.width=n/PZ.length*100+'%';$('pzcount').textContent=`حللت ${n} من ${PZ.length}`;
+ $('pzchips').innerHTML=PZ.map((p,j)=>`<button data-j="${j}" aria-pressed="${j===ZI}" class="${store.solved.includes(j)?'done':''}" aria-label="لغز ${j+1}، كش مات في ${p.t===2?'نقلتين':'نقلة'}" title="${p.t===2?'نقلتان':'نقلة واحدة'}">${j+1}</button>`).join('')}
+function zLoad(i){ZI=i;zs=parseFEN(PZ[i].f);zdone=false;zlast=null;zhint=false;zstep=0;zBoard.sel=-1;$('pztitle').textContent=`لغز ${i+1}: ${PZ[i].n} — كش مات في ${PZ[i].t===2?'نقلتين':'نقلة واحدة'}`;$('pzmsg').textContent='';zMeta();zBoard.draw()}
+$('pzchips').addEventListener('click',e=>{const t=e.target.closest('[data-j]');if(t)zLoad(+t.dataset.j)});
+$('pzhint').onclick=()=>{zhint=true;msg('pzmsg',PZ[ZI].t===2&&!zstep?'القطعة المظللة هي التي تبدأ الهجوم.':'القطعة المظللة هي التي تحقق الكش مات.',1);zBoard.draw()};
+$('pzreset').onclick=()=>zLoad(ZI);
+$('pznext').onclick=()=>zLoad((ZI+1)%PZ.length);
+
+/* ---------- coordinates ---------- */
+const empty={b:Array(64).fill(''),t:'w',c:'',ep:-1};
+let C={on:false,score:0,end:0,tg:sqIdx('e4')},cfl={},ctimer;
+$('cbest').textContent=store.best||0;
+const cBoard=mkBoard($('cboard'),{get:()=>empty,flash:cfl,onSquare:i=>{if(!C.on)return true;
+ const ok=i===C.tg;for(const k in cfl)delete cfl[k];cfl[i]=ok?'good':'bad';
+ if(ok){C.score++;$('cscore').textContent=C.score;let n;do n=Math.random()*64|0;while(n===C.tg);C.tg=n;$('ctarget').textContent=sqName(n)}
+ cBoard.draw();setTimeout(()=>{delete cfl[i];cBoard.draw()},260);return true}});
+function cTick(){const left=Math.max(0,Math.ceil((C.end-Date.now())/1000));$('ctime').textContent=left;
+ if(!left){clearInterval(ctimer);C.on=false;$('cstart').textContent='العب مرة أخرى';
+  if(C.score>(store.best||0)){store.best=C.score;save();$('cbest').textContent=C.score}$('ctarget').textContent=C.score+' ✓'}}
+$('cstart').onclick=()=>{C={on:true,score:0,end:Date.now()+30000,tg:Math.random()*64|0};$('cscore').textContent=0;$('ctarget').textContent=sqName(C.tg);$('cstart').textContent='جارٍ...';clearInterval(ctimer);ctimer=setInterval(cTick,200);cTick()};
+$('chide').onchange=e=>$('cboard').classList.toggle('nolab',e.target.checked);
+
+/* ---------- play ---------- */
+let G={s:parseFEN(START),stack:[],sans:[],last:null,lvl:1,side:'w',busy:false};
+const gBoard=mkBoard($('gboard'),{get:()=>G.s,check:()=>checkSq(G.s),last:()=>G.last,flip:()=>G.side==='b',locked:()=>G.busy||G.s.t!==G.side||!legal(G.s).length,
+ onMove:m=>{gPlay(m);gAI();gDraw()}});
+function gPlay(m){G.stack.push({s:G.s,last:G.last});G.sans.push(san(G.s,m));G.s=make(G.s,m);G.last=m}
+function gAI(){if(G.busy||G.s.t===G.side||!legal(G.s).length)return;G.busy=true;const at=G.s;
+ setTimeout(()=>{if(G.s!==at){G.busy=false;return}const r=best(G.s,G.lvl);if(r)gPlay(r);G.busy=false;gDraw()},250)}
+function gDraw(){const s=G.s,ms=legal(s),ch=inCheck(s),me=s.t===G.side;let t;
+ if(!ms.length)t=ch?(me?'كش مات — فاز الحاسوب. حاول مرة أخرى!':'كش مات — لقد فزت!'):'تعادل بالخنق';
+ else if(G.busy)t='الحاسوب يفكّر...';else t=ch?'دورك — ملكك في كش!':'دورك: '+(G.side==='w'?'الأبيض':'الأسود')+' يلعب';
+ $('gstatus').textContent=t;
+ $('gmoves').innerHTML=G.sans.length?G.sans.reduce((h,x,i)=>h+(i%2?` ${x}</span>`:`<span><em>${i/2+1}.</em> ${x}`),'')+(G.sans.length%2?'</span>':''):'<em>'+(G.side==='w'?'لم تبدأ المباراة بعد — حرّك قطعة بيضاء.':'الحاسوب يبدأ بالأبيض...')+'</em>';
+ $('gmoves').scrollTop=1e5;gBoard.draw()}
+function gNew(){G.s=parseFEN(START);G.stack=[];G.sans=[];G.last=null;G.busy=false;gBoard.sel=-1;gAI();gDraw()}
+$('gnew').onclick=gNew;
+$('gside').onchange=e=>{G.side=e.target.value;gNew()};
+$('gundo').onclick=()=>{if(G.busy||!G.stack.length)return;do{const p=G.stack.pop();G.s=p.s;G.last=p.last;G.sans.pop()}while(G.stack.length&&G.s.t!==G.side);gBoard.sel=-1;gAI();gDraw()};
+$('glvl').onchange=e=>{G.lvl=+e.target.value};
+
+/* ---------- openings ---------- */
+const OPEN=[
+ {n:'الافتتاح الإيطالي',m:'e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4',d:'من أقدم الافتتاحات وأنسبها للمبتدئين. يطوّر الأبيض الحصان والفيل بسرعة، ويوجّه الفيل نحو f7، أضعف نقطة في معسكر الأسود، ثم يستعد للسيطرة على المركز بدفع c3 وd4.'},
+ {n:'الإسباني (روي لوبيز)',m:'e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7',d:'يضغط الفيل في b5 على الحصان الذي يحمي الجندي e5. افتتاح عميق يلعبه أبطال العالم منذ قرون، والفكرة فيه ضغط طويل الأمد بدلًا من هجوم سريع.'},
+ {n:'الدفاع الصقلي',m:'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6',d:'أشهر رد على e4 وأكثره قتالية. يهاجم الأسود المركز من الجانب بجندي c بدلًا من مواجهته مباشرة، فتنشأ مواقع غير متوازنة يلعب فيها الطرفان على الفوز.'},
+ {n:'الدفاع الفرنسي',m:'e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Nfd7',d:'يبني الأسود سلسلة جنود صلبة (e6 وd5) ويتحدى مركز الأبيض. دفاع متين، لكن فيل الأسود ذا الخانات الفاتحة يبقى محبوسًا خلف الجنود في البداية.'},
+ {n:'دفاع كارو-كان',m:'e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6',d:'يشبه الفرنسي في تحدي المركز بـ d5، لكنه يُبقي الطريق مفتوحًا أمام الفيل ليخرج إلى f5. دفاع آمن ومحبوب لمن يفضّل المواقع الهادئة والصلبة.'},
+ {n:'مناورة الوزير',m:'d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O',d:'يعرض الأبيض جندي c4 ليُبعد جندي الأسود عن المركز. ليست تضحية حقيقية لأن الأبيض يستعيد الجندي عادة. هنا يرفضها الأسود ويقوّي مركزه بـ e6.'},
+ {n:'الدفاع الهندي الملكي',m:'d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O',d:'يسمح الأسود للأبيض ببناء مركز كبير، ثم يهاجمه لاحقًا. الفيل في g7 يضرب على القطر الطويل، والملك يختبئ مبكرًا خلفه.'},
+ {n:'نظام لندن',m:'d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6',d:'خطة بسيطة يمكن لعبها ضد أي رد تقريبًا: الفيل إلى f4 قبل e3، ثم بناء هرم من الجنود c3 وd4 وe3. مناسب للمبتدئ لأنه يعتمد على الأفكار أكثر من الحفظ.'}];
+for(const O of OPEN){let st=parseFEN(START);O.pos=[{s:st,last:null}];O.san=[];
+ for(const x of O.m.split(' ')){const mv=legal(st).find(m=>san(st,m).replace(/[+#]/,'')===x);if(!mv)throw Error(O.n+' '+x);O.san.push(san(st,mv));st=make(st,mv);O.pos.push({s:st,last:mv})}}
+let OI=0,OS=0;
+const oBoard=mkBoard($('oboard'),{get:()=>OPEN[OI].pos[OS].s,last:()=>OPEN[OI].pos[OS].last,locked:()=>true,canSel:()=>false});
+function oLoad(i,k){OI=i;const O=OPEN[i];OS=Math.min(Math.max(0,k??O.san.length),O.san.length);
+ $('otabs').innerHTML=OPEN.map((o,j)=>`<button class="tab" data-j="${j}" aria-pressed="${j===i}">${o.n}</button>`).join('');
+ $('oname').textContent=O.n;$('odesc').textContent=O.d;oStep(OS)}
+function oStep(k){const O=OPEN[OI];OS=Math.min(Math.max(0,k),O.san.length);
+ $('olist').innerHTML=O.san.map((x,j)=>`<button data-k="${j+1}" aria-current="${j+1===OS}">${j%2?'':`<em>${j/2+1}.</em>`}${x}</button>`).join('');oBoard.draw()}
+$('otabs').addEventListener('click',e=>{const t=e.target.closest('[data-j]');if(t)oLoad(+t.dataset.j)});
+$('olist').addEventListener('click',e=>{const t=e.target.closest('[data-k]');if(t)oStep(+t.dataset.k)});
+$('ofirst').onclick=()=>oStep(0);$('oprev').onclick=()=>oStep(OS-1);$('onext').onclick=()=>oStep(OS+1);$('olast').onclick=()=>oStep(1e3);
+
+document.getElementById('openings').addEventListener('keydown',e=>{if(e.target.closest('select'))return;if(e.key==='ArrowLeft'){oStep(OS+1);e.preventDefault()}else if(e.key==='ArrowRight'){oStep(OS-1);e.preventDefault()}});
+
+/* ---------- tips ---------- */
+const TIPS=[['♟','سيطر على المركز','ادفع جنديي e وd مبكرًا. الخانات e4 وd4 وe5 وd5 هي الأهم على الرقعة.'],
+ ['♞','طوّر القطع الصغيرة','أخرج الحصانين والفيلين قبل الوزير والرخين، ووجّهها نحو المركز.'],
+ ['♚','بيّت مبكرًا','التبييت يحمي ملكك ويُدخل الرخ إلى اللعب. حاول أن تبيّت في أول عشر نقلات.'],
+ ['♛','لا تُخرج الوزير مبكرًا','الوزير الخارج مبكرًا يصبح هدفًا يطارده الخصم بقطع أرخص، فتخسر الوقت.'],
+ ['♝','حرّك كل قطعة مرة واحدة','في الافتتاح لا تحرك القطعة نفسها مرتين دون سبب؛ الأولوية لتطوير قطع جديدة.'],
+ ['♜','اسأل قبل كل نقلة','ماذا يهدد خصمي؟ أي قطعي غير محمية؟ هل توجد كش أو أخذ أو تهديد متاح لي؟']];
+$('tipgrid').innerHTML=TIPS.map(([g,h,p])=>`<div class="tip"><h3><span>${g}&#xFE0E;</span>${h}</h3><p>${p}</p></div>`).join('');
+const NOTA=[['K','الملك'],['Q','الوزير'],['R','الرخ'],['B','الفيل'],['N','الحصان'],['x','أخذ قطعة'],['+','كش'],['#','كش مات'],['O-O','تبييت قصير'],['O-O-O','تبييت طويل'],['e8=Q','ترقية إلى وزير'],['Nxe5','الحصان يأخذ في e5']];
+$('nota').innerHTML=NOTA.map(([c,t])=>`<div><code>${c}</code>${t}</div>`).join('');
+
+window.__chess={parseFEN,legal,make,inCheck,isMate,best,san,PZ,RULES};
+
+/* ---------- boot ---------- */
+const H=window.claude?.hot;
+function boot(d){d=d||{};
+ if(d.play&&d.play.s){G=Object.assign(G,d.play,{busy:false})}
+ $('glvl').value=G.lvl;$('gside').value=G.side;
+ pLoad(typeof d.pi==='number'?d.pi:1);rLoad(typeof d.ri==='number'?d.ri:0);zLoad(typeof d.zi==='number'?d.zi:0);cBoard.draw();oLoad(typeof d.oi==='number'?d.oi:0,d.os);gAI();gDraw();
+ H?.snapshot?.(()=>({play:{s:G.s,stack:G.stack,sans:G.sans,last:G.last,lvl:G.lvl,side:G.side},pi:PI,ri:RI,zi:ZI,oi:OI,os:OS}))}
+H?.ready?H.ready(boot):boot(H?.data??{});
+}
+</script>
+</body>
+</html>
